@@ -23,6 +23,7 @@
       };
       "jonathan@mnemosyne-guest" = {
         includes = [
+          den.aspects.amp
           den.aspects.docker
           den.aspects.server
           den.aspects.jonathan.personal

@@ -11,6 +11,29 @@
         nixos = {
           imports = [ ./hardware-configuration.nix ];
 
+          fileSystems = {
+            "/srv" = {
+              device = "srv";
+              fsType = "virtiofs";
+              options = [ "nofail" ];
+            };
+            "/mnt/downloads" = {
+              device = "downloads";
+              fsType = "virtiofs";
+              options = [ "nofail" ];
+            };
+            "/mnt/media" = {
+              device = "media";
+              fsType = "virtiofs";
+              options = [ "nofail" ];
+            };
+          };
+          systemd.services.docker.unitConfig.RequiresMountsFor = [
+            "/srv"
+            "/mnt/downloads"
+            "/mnt/media"
+          ];
+
           networking.hostName = "mnemosyne-guest";
           # Home Assistant runs with host networking: its web UI, and Sonos
           # event callbacks.

@@ -34,13 +34,35 @@
             "/mnt/media"
           ];
 
-          networking.hostName = "mnemosyne-guest";
-          # Home Assistant runs with host networking: its web UI, and Sonos
-          # event callbacks.
-          networking.firewall.allowedTCPPorts = [
-            8123
-            1400
+          # The host's Arrow Lake iGPU is passed through for Plex hardware
+          # transcoding. i915 needs its GuC/HuC firmware.
+          hardware.enableRedistributableFirmware = true;
+          # The VM has no emulated display: with the iGPU attached, QXL and
+          # virtio-gpu both stop completing framebuffer commands, which hangs
+          # the console and then systemd. Use the serial console instead
+          # (`virsh console NixOS` on mnemosyne). Plex only needs the iGPU's
+          # render and media engines, so skip its display init too.
+          boot.kernelParams = [
+            "console=ttyS0,115200"
+            "i915.disable_display=1"
           ];
+
+          networking = {
+            hostName = "mnemosyne-guest";
+            # Home Assistant and Plex run with host networking.
+            firewall.allowedTCPPorts = [
+              8123 # Home Assistant web UI
+              1400 # Sonos event callbacks to Home Assistant
+              32400 # Plex
+            ];
+            # Plex GDM discovery for local clients.
+            firewall.allowedUDPPorts = [
+              32410
+              32412
+              32413
+              32414
+            ];
+          };
           system.stateVersion = "26.05";
         };
       };

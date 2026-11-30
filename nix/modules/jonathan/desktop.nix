@@ -5,6 +5,7 @@
     includes = [
       den.aspects."1pass".desktop
       den.aspects.agents.desktop
+      den.aspects.dropbox
       den.aspects.firefox
       den.aspects.ghostty
       den.aspects.signal
@@ -27,7 +28,6 @@
 
     provides.to-hosts.darwin.homebrew.casks = [
       "discord"
-      "dropbox"
       "google-chrome"
       "keepassxc"
     ];
@@ -37,7 +37,6 @@
     hmLinux = { pkgs, ... }: {
       home.packages = with pkgs; [
         discord
-        dropbox
         google-chrome
         keepassxc
       ];

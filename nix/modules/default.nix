@@ -23,6 +23,7 @@
     ./desktop.nix
     ./dev-tools.nix
     ./docker.nix
+    ./dropbox.nix
     ./editor-tools.nix
     ./firefox.nix
     ./fish.nix

@@ -4,12 +4,7 @@
   den.aspects.macos.omniwm.__functor = _: { settingsFile }: {
     name = "omniwm";
     homeManager =
-      {
-        config,
-        lib,
-        pkgs,
-        ...
-      }:
+      { config, pkgs, ... }:
       let
         # Schema 5 and sided Command bindings require this release. Retain
         # nixpkgs' bsdtar unpacking so the app's signature survives extraction.
@@ -31,11 +26,7 @@
         '';
 
         xdg.configFile = {
-          "omniwm/settings.toml".source =
-            let
-              relativePath = lib.removePrefix "${toString repoRoot}/" (toString settingsFile);
-            in
-            config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/${relativePath}";
+          "omniwm/settings.toml".source = config.lib.file.mkRepoSymlink settingsFile;
           # The bundled shell otherwise overrides settings.toml's bar placement.
           "omniwm/shell/shell.toml".source = repoRoot + /omniwm/shell.toml;
         };

@@ -1,4 +1,9 @@
-{ den, lib, ... }:
+{
+  den,
+  lib,
+  repoRoot,
+  ...
+}:
 
 {
   den = {
@@ -25,6 +30,12 @@
 
       homeManager = { config, pkgs, ... }: {
         programs.home-manager.enable = true;
+
+        lib.file.mkRepoSymlink =
+          path:
+          assert lib.assertMsg (lib.path.hasPrefix repoRoot path)
+            "mkRepoSymlink: ${toString path} is outside the repo";
+          config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/${lib.path.removePrefix repoRoot path}";
 
         home.activation.report-changes = config.lib.dag.entryAnywhere ''
           if [[ -n "''${oldGenPath:-}" ]]; then

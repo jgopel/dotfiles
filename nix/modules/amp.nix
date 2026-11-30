@@ -6,8 +6,7 @@
         amp-update = "nix run --refresh github:numtide/llm-agents.nix#amp --";
       };
 
-      xdg.configFile."amp/settings.json".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/amp/settings.json";
+      xdg.configFile."amp/settings.json".source = config.lib.file.mkRepoSymlink ../../amp/settings.json;
     };
 
     hmLinux = { pkgs, ... }: { home.packages = [ pkgs.xclip ]; };

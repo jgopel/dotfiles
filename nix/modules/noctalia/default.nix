@@ -56,6 +56,8 @@
           home.file = {
             "${config.xdg.stateHome}/noctalia/settings.toml".source =
               config.lib.file.mkRepoSymlink settingsFile;
+            "${config.xdg.stateHome}/noctalia/plugins/data/ahmedhossamdev/timezone-hub/data.json".source =
+              config.lib.file.mkRepoSymlink ./timezone-hub.json;
           };
         };
     };

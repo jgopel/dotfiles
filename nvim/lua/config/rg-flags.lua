@@ -4,6 +4,8 @@ return {
   -- Exclude all dot directories, but keep dotfiles
   "--glob=*",
   "--glob=!.*/",
+  "--glob=.agents/",
+  "--glob=.agents/**",
   "--glob=.github/",
   "--glob=.github/**",
   -- Rust

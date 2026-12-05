@@ -2,6 +2,7 @@
   den.aspects.docker = {
     provides.to-hosts.nixos = { config, lib, ... }: {
       virtualisation.docker.enable = true;
+      networking.dhcpcd.denyInterfaces = [ "veth*" "br-*" "docker0" ];
       # Docker group membership grants root-equivalent access via the root-owned daemon.
       users.groups.docker.members = lib.attrNames (
         lib.filterAttrs (_: user: user.isNormalUser) config.users.users

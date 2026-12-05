@@ -17,21 +17,15 @@
               fsType = "virtiofs";
               options = [ "nofail" ];
             };
-            "/mnt/downloads" = {
-              device = "downloads";
-              fsType = "virtiofs";
-              options = [ "nofail" ];
-            };
-            "/mnt/media" = {
-              device = "media";
+            "/mnt/pool" = {
+              device = "pool";
               fsType = "virtiofs";
               options = [ "nofail" ];
             };
           };
           systemd.services.docker.unitConfig.RequiresMountsFor = [
             "/srv"
-            "/mnt/downloads"
-            "/mnt/media"
+            "/mnt/pool"
           ];
 
           # The host's Arrow Lake iGPU is passed through for Plex hardware

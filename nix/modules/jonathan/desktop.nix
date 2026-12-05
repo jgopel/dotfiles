@@ -9,7 +9,6 @@
       den.aspects.firefox
       den.aspects.ghostty
       den.aspects.signal
-      den.aspects.slack
     ];
 
     linux.__functor = _: desktopOptions: {
@@ -30,6 +29,7 @@
       "discord"
       "google-chrome"
       "keepassxc"
+      "slack"
     ];
 
     homeManager = { pkgs, ... }: { home.packages = [ pkgs.nerd-fonts.hack ]; };
@@ -39,6 +39,7 @@
         discord
         google-chrome
         keepassxc
+        slack
       ];
     };
   };

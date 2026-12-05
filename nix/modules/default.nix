@@ -45,7 +45,6 @@
     ./rust.nix
     ./server.nix
     ./signal.nix
-    ./slack.nix
     ./ssh.nix
     ./starship.nix
     ./syncthing

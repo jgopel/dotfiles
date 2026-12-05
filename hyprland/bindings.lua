@@ -28,6 +28,7 @@ hl.bind("SUPER + SHIFT + RETURN", hl.dsp.layout("swapwithmaster master ignoremas
 hl.bind("SUPER + W", hl.dsp.window.close())
 hl.bind("SUPER + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+hl.bind("SUPER + SHIFT + M", hl.dsp.window.move({ monitor = "+1", follow = true }))
 hl.bind("SUPER + S", hl.dsp.workspace.toggle_special("scratchpad"))
 hl.bind(
   "SUPER + ALT + S",

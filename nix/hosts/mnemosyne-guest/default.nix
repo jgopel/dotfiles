@@ -11,6 +11,11 @@
         nixos = {
           imports = [ ./hardware-configuration.nix ];
 
+          nix.optimise = {
+            automatic = true;
+            dates = [ "weekly" ];
+          };
+
           fileSystems = {
             "/srv" = {
               device = "srv";

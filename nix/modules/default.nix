@@ -22,6 +22,7 @@
     ./cpp.nix
     ./desktop.nix
     ./dev-tools.nix
+    ./discord.nix
     ./docker.nix
     ./dropbox.nix
     ./editor-tools.nix

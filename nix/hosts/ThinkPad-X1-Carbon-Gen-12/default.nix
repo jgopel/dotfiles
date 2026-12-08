@@ -69,11 +69,6 @@ in
               host = "sov-cpu-srv";
               localPort = 8385;
             }
-            {
-              name = "platform-tokyo-dev";
-              host = "platform-tokyo-dev";
-              localPort = 8386;
-            }
           ];
         };
       };

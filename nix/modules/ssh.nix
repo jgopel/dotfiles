@@ -35,16 +35,9 @@
         enableDefaultConfig = false;
 
         settings = {
-          platform-tokyo-dev = {
-            HostName = "platform-tokyo-dev";
-            Compression = true;
-            ForwardX11 = false;
-          };
-
           sov-cpu-srv = {
             User = "jonathan";
           };
-
         };
       };
     };

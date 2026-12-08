@@ -28,6 +28,8 @@
         programs.noctalia.settings.hooks.session_unlocked =
           "${pkgs.hyprland}/bin/hyprctl eval 'reconcile_monitors()'";
 
+        systemd.user.services.noctalia.Unit.Before = lib.mkForce [ ];
+
         home.activation.hyprlandSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           run mkdir -p ${lib.escapeShellArg "${config.xdg.configHome}/hypr"}
           if [[ ! -e ${lib.escapeShellArg "${config.xdg.configHome}/hypr/hyprland-settings.lua"} ]]; then

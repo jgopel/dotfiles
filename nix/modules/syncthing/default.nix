@@ -10,6 +10,7 @@
     {
       # Each call must have its own identity so den retains multiple categories.
       name = "syncthing-${category}";
+      provides.to-hosts.nixos.imports = [ ./battery-guard.nix ];
       homeManager = {
         imports = [ ./service.nix ];
         services.syncthing-user = {

@@ -1,15 +1,27 @@
 { den, ... }:
 
+let
+  builtInKeyboardIds = [ "0001:0001" ];
+in
 {
   den = {
     hosts.x86_64-linux.ThinkPad-X1-Carbon-Gen-12.users.jonathan = { };
     homes.x86_64-linux."jonathan@ThinkPad-X1-Carbon-Gen-12".nixInstallation = "nixos";
 
+
     aspects = {
       ThinkPad-X1-Carbon-Gen-12 = {
         includes = [
           den.aspects.hyprland-testing
-          (den.aspects.caps-escape-swap { builtInIds = [ "0001:0001" ]; })
+          (den.aspects.caps-escape-swap { builtInIds = builtInKeyboardIds; })
+          (den.aspects.built-in-keyboard-lock {
+            builtInIds = builtInKeyboardIds;
+            lockChord = [
+              "f1"
+              "f12"
+            ];
+            holdMs = 1000;
+          })
         ];
         nixos = { pkgs, ... }: {
           imports = [ ./hardware-configuration.nix ];

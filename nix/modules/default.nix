@@ -14,6 +14,7 @@
     ./arctis-sound-manager
     ./bazel.nix
     ./btop.nix
+    ./built-in-keyboard-lock.nix
     ./canopy-desk.nix
     ./caps-escape-swap.nix
     ./claude-code.nix

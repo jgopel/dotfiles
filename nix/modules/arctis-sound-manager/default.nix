@@ -1,18 +1,66 @@
 { den, ... }:
 
+let
+  station = "arctis_station";
+in
 {
   den.aspects.arctis-sound-manager.__functor = _: { fallbackOutput, fallbackInput }: {
     name = "arctis-sound-manager";
     includes = [ den.aspects.pipewire ];
 
-    provides.to-hosts.nixos = { inputs, ... }: {
-      imports = [ inputs.arctis-sound-manager.nixosModules.default ];
+    provides.to-hosts.nixos =
+      { inputs, lib, ... }:
+      let
+        stationService = {
+          wantedBy = lib.mkForce [ "arctis-station.target" ];
+          partOf = [ "arctis-station.target" ];
+          unitConfig.ConditionPathExists = "/dev/${station}";
+        };
+      in
+      {
+        imports = [ inputs.arctis-sound-manager.nixosModules.default ];
 
-      services.arctis-sound-manager = {
-        enable = true;
-        autostartTray = true;
+        services.arctis-sound-manager = {
+          enable = true;
+          autostartTray = true; # Define the tray unit; replace its login trigger below.
+        };
+
+        services.udev.extraRules = ''
+          SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1038", ATTR{idProduct}=="12e0", SYMLINK+="${station}", TAG+="systemd"
+        '';
+
+        systemd.user = {
+          paths.arctis-station = {
+            wantedBy = [ "graphical-session.target" ];
+            partOf = [ "graphical-session.target" ];
+            pathConfig = {
+              PathExists = "/dev/${station}";
+              Unit = "arctis-station.target";
+            };
+          };
+
+          targets.arctis-station = {
+            description = "Arctis Nova Pro Wireless base station";
+            bindsTo = [ "dev-${station}.device" ];
+            after = [ "dev-${station}.device" ];
+            partOf = [ "graphical-session.target" ];
+          };
+
+          services = {
+            arctis-firstrun-seed = stationService;
+            arctis-manager = stationService;
+            arctis-stream-guard = stationService;
+            arctis-video-router = stationService;
+            filter-chain = stationService;
+            app-ArctisManager = stationService // {
+              after = lib.mkForce [
+                "graphical-session.target"
+                "arctis-firstrun-seed.service"
+              ];
+            };
+          };
+        };
       };
-    };
 
     homeManager =
       {
@@ -82,7 +130,11 @@
               return 1
             }
 
-            systemctl --user start "$unit"
+            if [[ ! -e /dev/${station} ]]; then
+              notify-send "Arctis Sound Manager" "Connect the base station to open Arctis Sound Manager."
+              exit 1
+            fi
+            systemctl --user start arctis-station.target
 
             for _ in {1..50}; do
               if find_tray_item; then
@@ -131,7 +183,7 @@
           };
 
           # Override the package's launcher so opening the app activates the
-          # Nix-managed login tray instead of starting another GUI process.
+          # station's tray instead of starting another GUI process.
           desktopEntries.ArctisManager = {
             name = "Arctis Sound Manager";
             exec = "${openArctisManager}/bin/open-arctis-manager %u";

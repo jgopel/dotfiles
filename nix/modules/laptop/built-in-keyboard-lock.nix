@@ -1,12 +1,15 @@
 { lib, ... }:
 
 {
-  den.aspects.built-in-keyboard-lock.__functor =
+  den.aspects.laptop.built-in-keyboard-lock.__functor =
     _:
     {
       builtInIds,
-      lockChord,
-      holdMs,
+      lockChord ? [
+        "f1"
+        "f12"
+      ],
+      holdMs ? 1000,
     }:
     let
       chord = lib.concatStringsSep "+" lockChord;

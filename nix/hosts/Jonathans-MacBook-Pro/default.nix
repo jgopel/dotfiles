@@ -6,6 +6,7 @@
     homes.aarch64-darwin."jonathan@Jonathans-MacBook-Pro".nixInstallation = "darwin";
 
     aspects = {
+      Jonathans-MacBook-Pro.includes = [ (den.aspects.laptop { }) ];
       Jonathans-MacBook-Pro.darwin = {
         networking.hostName = "Jonathans-MacBook-Pro";
         networking.localHostName = "Jonathans-MacBook-Pro";

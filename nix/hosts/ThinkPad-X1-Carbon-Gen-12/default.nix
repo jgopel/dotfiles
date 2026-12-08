@@ -14,14 +14,7 @@ in
         includes = [
           den.aspects.hyprland-testing
           (den.aspects.caps-escape-swap { builtInIds = builtInKeyboardIds; })
-          (den.aspects.built-in-keyboard-lock {
-            builtInIds = builtInKeyboardIds;
-            lockChord = [
-              "f1"
-              "f12"
-            ];
-            holdMs = 1000;
-          })
+          (den.aspects.laptop { keyboardLock.builtInIds = builtInKeyboardIds; })
         ];
         nixos = { pkgs, ... }: {
           imports = [ ./hardware-configuration.nix ];

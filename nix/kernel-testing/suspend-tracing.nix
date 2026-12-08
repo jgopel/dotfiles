@@ -26,6 +26,9 @@
     };
   };
 
+  # Keep TLP from disabling the hard-lockup detector when it applies a profile.
+  services.tlp.settings.NMI_WATCHDOG = 1;
+
   # NixOS starts systemd-pstore at boot. Archive firmware crash records to
   # /var/lib/systemd/pstore before removing them to free scarce EFI storage.
   # This is panic/oops capture, not continuous logging to firmware variables.

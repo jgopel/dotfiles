@@ -1,5 +1,8 @@
 { den, ... }:
 
+let
+  builtInKeyboardIds = [ "0001:0001" ];
+in
 {
   den = {
     hosts.x86_64-linux.XPS-17-9720.users.jonathan = { };
@@ -9,7 +12,8 @@
       XPS-17-9720 = {
         includes = [
           den.aspects.hyprland-testing
-          (den.aspects.caps-escape-swap { builtInIds = [ "0001:0001" ]; })
+          (den.aspects.caps-escape-swap { builtInIds = builtInKeyboardIds; })
+          (den.aspects.laptop { keyboardLock.builtInIds = builtInKeyboardIds; })
         ];
         nixos = {
           imports = [

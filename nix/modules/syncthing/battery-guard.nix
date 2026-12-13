@@ -9,15 +9,13 @@ let
     name = "syncthing-battery-guard";
     runtimeInputs = [
       config.systemd.package
-      pkgs.glib
+      config.services.tlp.package
     ];
     text = builtins.readFile ./battery-guard.sh;
   };
 in
 {
   config = lib.mkIf config.services.tlp.enable {
-    services.upower.enable = true;
-
     systemd.user.services.syncthing-battery-guard = {
       description = "Stop Syncthing on battery power and resume on AC";
       after = [ "syncthing.service" ];

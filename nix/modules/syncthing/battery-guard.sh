@@ -4,7 +4,11 @@ last_state=""
 
 sync_state() {
     local state active_state
-    state=$(busctl --system get-property org.freedesktop.UPower /org/freedesktop/UPower org.freedesktop.UPower OnBattery) || return 0
+    # UPower can report AC when a USB-C port stays online during discharge.
+    state=$(run-on-bat echo battery)
+    if [[ -z "$state" ]]; then
+        state=$(run-on-ac echo ac)
+    fi
     if [[ "$state" == "$last_state" ]]; then
         return 0
     fi
@@ -13,12 +17,12 @@ sync_state() {
     active_state=$(systemctl --user show -p ActiveState --value syncthing.service 2>/dev/null || true)
 
     case "$state" in
-    "b true")
+    battery)
         if [[ "$active_state" == "active" || "$active_state" == "activating" || "$active_state" == "reloading" ]]; then
             systemctl --user stop syncthing.service || true
         fi
         ;;
-    "b false")
+    ac)
         if systemctl --user is-enabled --quiet syncthing.service 2>/dev/null &&
             [[ "$active_state" != "active" && "$active_state" != "activating" && "$active_state" != "reloading" ]]; then
             systemctl --user start syncthing.service || true
@@ -27,10 +31,9 @@ sync_state() {
     esac
 }
 
+sync_state
 while IFS= read -r line; do
-    case "$line" in
-    *"The name org.freedesktop.UPower is owned by "* | *"OnBattery"*)
+    if [[ "$line" == UDEV*'['* ]]; then
         sync_state
-        ;;
-    esac
-done < <(gdbus monitor --system --dest org.freedesktop.UPower --object-path /org/freedesktop/UPower)
+    fi
+done < <(udevadm monitor --udev --subsystem-match=power_supply)

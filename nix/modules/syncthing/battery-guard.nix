@@ -16,6 +16,15 @@ let
 in
 {
   config = lib.mkIf config.services.tlp.enable {
+    # Home Manager can restart Syncthing without a power-source change.
+    systemd.user.units."syncthing.service" = {
+      overrideStrategy = "asDropin";
+      text = ''
+        [Service]
+        ExecCondition=${config.services.tlp.package}/bin/run-on-bat false
+      '';
+    };
+
     systemd.user.services.syncthing-battery-guard = {
       description = "Stop Syncthing on battery power and resume on AC";
       after = [ "syncthing.service" ];

@@ -29,6 +29,9 @@ in
       nixpkgs.config.allowUnfree = true;
 
       nix = {
+        daemonCPUSchedPolicy = "idle";
+        daemonIOSchedClass = "idle";
+
         settings = caches.common // {
           experimental-features = [
             "nix-command"

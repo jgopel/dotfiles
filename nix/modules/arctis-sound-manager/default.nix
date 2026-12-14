@@ -111,8 +111,8 @@ in
 
               bus_names="$(busctl --user list --no-legend --no-pager)"
               while IFS= read -r item; do
-                item_bus_name="''${item%%@*}"
-                tray_object_path="''${item#*@}"
+                item_bus_name="''${item%%[@/]*}"
+                tray_object_path="/''${item#*/}"
                 item_pid="$(awk -v name="$item_bus_name" '$1 == name { print $2; exit }' <<< "$bus_names")"
                 if [[ "$item_pid" == "$main_pid" ]]; then
                   tray_bus_name="$item_bus_name"

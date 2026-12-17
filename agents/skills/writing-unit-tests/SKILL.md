@@ -1,6 +1,6 @@
 ---
 name: writing-unit-tests
-description: Conventions for how to write unit tests
+description: Conventions for how to write unit tests. Use when adding, modifying, or reviewing unit tests.
 ---
 
 # Writing tests
@@ -52,3 +52,6 @@ testing.
   elements before checking the properties of the 5th element.
 - Prefer a single check on the whole dataset to a check per element in the
   dataset.
+- When making comparisons, consider the output of the failed comparison. It's
+  more helpful to know what was in a list that was expected to be empty than to
+  just know it wasn't empty.

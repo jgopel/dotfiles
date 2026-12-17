@@ -8,7 +8,6 @@ in
     hosts.x86_64-linux.ThinkPad-X1-Carbon-Gen-12.users.jonathan = { };
     homes.x86_64-linux."jonathan@ThinkPad-X1-Carbon-Gen-12".nixInstallation = "nixos";
 
-
     aspects = {
       ThinkPad-X1-Carbon-Gen-12 = {
         includes = [

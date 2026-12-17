@@ -1,10 +1,17 @@
 {
   den,
   inputs,
+  lib,
   repoRoot,
   ...
 }:
 
+let
+  localSkills = lib.mapAttrs' (name: _: {
+    name = "agents/skills/${name}";
+    value.source = repoRoot + "/agents/skills/${name}";
+  }) (lib.filterAttrs (_: type: type == "directory") (builtins.readDir (repoRoot + /agents/skills)));
+in
 {
   den.aspects.agents = {
     includes = [
@@ -20,8 +27,8 @@
       "agents/skills/brainstorming".source = "${inputs.superpowers}/skills/brainstorming";
       "agents/skills/socratic-tutor".source = "${inputs.janestreet-agent-skills}/socratic-tutor";
       "agents/skills/systematic-debugging".source = "${inputs.superpowers}/skills/systematic-debugging";
-      "agents/skills/writing-rust-code".source = repoRoot + /agents/skills/writing-rust-code;
-    };
+    }
+    // localSkills;
 
     desktop.hmLinux = { pkgs, ... }: {
       home.packages = [ inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.amp-desktop ];

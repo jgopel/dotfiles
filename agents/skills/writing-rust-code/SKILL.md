@@ -92,19 +92,6 @@ Inner `mod proto` with `tonic::include_proto!`, re-export via
 `From`/`TryFrom` conversions — numeric fields are strings in proto, parsed to
 `ExactFixedPoint`.
 
-## Testing
-
-- Inline `#[cfg(test)] mod tests` with nested submodules per function under
-  test.
-- `pretty_assertions::assert_eq` imported **per-submodule**, not at `mod tests`
-  level.
-- No `test_` prefix on test names.
-- No `mockall` — hand-write mock structs implementing traits, record calls with
-  `Arc<Mutex<Vec<...>>>`.
-- Fixtures: `pub mod fixtures` (plural), not behind `#[cfg(test)]`.
-- Use `rstest` with named `#[case::name]` for parameterized tests.
-- Tests never return `Result`.
-
 ## Async and Concurrency
 
 - **Graceful shutdown:** `wind-down` crate, only when a task needs final actions

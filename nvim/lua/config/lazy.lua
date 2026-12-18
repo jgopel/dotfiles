@@ -86,8 +86,10 @@ require("lazy").setup({
     enabled = vim.env.OPENROUTER_API_KEY ~= nil and vim.env.OPENROUTER_API_KEY ~= "",
     event = "InsertEnter",
     cmd = "Minuet",
+    dependencies = { "nvim-lua/plenary.nvim", "saghen/blink.cmp" },
     config = function()
-      require("minuet").setup({
+      local minuet = require("minuet")
+      minuet.setup({
         provider = "openai_compatible",
         request_timeout = 2.5,
         throttle = 1500,
@@ -108,7 +110,6 @@ require("lazy").setup({
           },
         },
         virtualtext = {
-          auto_trigger_ft = { "c", "cpp", "lua", "nix", "python", "rust", "sh" },
           keymap = {
             accept = "<M-A>",
             accept_line = "<M-a>",
@@ -119,6 +120,16 @@ require("lazy").setup({
           },
         },
       })
+      local blink = require("blink.cmp")
+      blink.add_source_provider("minuet", {
+        name = "Minuet",
+        module = "minuet.blink",
+        async = true,
+        timeout_ms = minuet.config.request_timeout * 1000,
+      })
+      for _, ft in ipairs({ "c", "cpp", "lua", "nix", "python", "rust", "sh" }) do
+        blink.add_filetype_source(ft, "minuet")
+      end
     end,
   },
 
@@ -437,17 +448,12 @@ require("lazy").setup({
   {
     "neovim/nvim-lspconfig",
     event = { "BufReadPre", "BufNewFile" },
-    dependencies = { "hrsh7th/cmp-nvim-lsp" },
+    dependencies = { "saghen/blink.cmp" },
     config = function()
-      local capabilities = require("cmp_nvim_lsp").default_capabilities()
-
-      vim.lsp.config("clangd", { capabilities = capabilities })
       vim.lsp.config("lua_ls", {
-        capabilities = capabilities,
         settings = { Lua = { diagnostics = { globals = { "vim" } } } },
       })
       vim.lsp.config("rust_analyzer", {
-        capabilities = capabilities,
         settings = {
           ["rust-analyzer"] = {
             cargo = {
@@ -474,10 +480,6 @@ require("lazy").setup({
           },
         },
       })
-      vim.lsp.config("ruff", { capabilities = capabilities })
-      vim.lsp.config("ty", { capabilities = capabilities })
-      vim.lsp.config("pyright", { capabilities = capabilities })
-
       vim.lsp.enable({ "clangd", "lua_ls", "rust_analyzer", "ruff", "ty" })
       if vim.fn.executable("pyright-langserver") == 1 then
         vim.lsp.enable("pyright")
@@ -624,70 +626,73 @@ require("lazy").setup({
     end,
   },
 
-  -- Autocompletion: nvim-cmp
+  -- Autocompletion: Blink
   {
-    "hrsh7th/nvim-cmp",
-    event = "InsertEnter",
-    dependencies = {
-      "hrsh7th/cmp-nvim-lsp",
-      "hrsh7th/cmp-buffer",
-      "hrsh7th/cmp-path",
-      "hrsh7th/cmp-cmdline",
-      "L3MON4D3/LuaSnip",
-      "saadparwaiz1/cmp_luasnip",
-      "hrsh7th/cmp-nvim-lsp-signature-help",
-    },
+    "saghen/blink.cmp",
+    version = "*",
+    lazy = false,
+    dependencies = { "L3MON4D3/LuaSnip" },
     config = function()
-      local cmp = require("cmp")
-      local luasnip = require("luasnip")
       require("luasnip.loaders.from_vscode").lazy_load()
-
-      local sources = {
-        { name = "nvim_lsp" },
-        { name = "nvim_lsp_signature_help" },
-        { name = "luasnip" },
-        { name = "buffer", keyword_length = 3 },
-        { name = "path" },
+      local keymap = {
+        preset = "default",
+        ["<C-j>"] = { "select_next", "fallback" },
+        ["<C-k>"] = { "select_prev", "fallback" },
+        ["<CR>"] = { "select_and_accept", "fallback" },
+        ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+        ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
       }
+      local cmdline_keymap = { preset = "cmdline" }
+      for i = 1, 10 do
+        local key = "<M-" .. i % 10 .. ">"
+        local function accept(cmp)
+          if cmp.is_menu_visible() and cmp.get_items()[i] then
+            return cmp.accept({ index = i })
+          end
+        end
+        keymap[key] = { accept, "fallback" }
+        cmdline_keymap[key] = keymap[key]
+      end
 
-      cmp.setup({
-        snippet = {
-          expand = function(args)
-            luasnip.lsp_expand(args.body)
-          end,
+      require("blink.cmp").setup({
+        keymap = keymap,
+        cmdline = { keymap = cmdline_keymap, completion = { menu = { auto_show = true } } },
+        fuzzy = { implementation = "prefer_rust_with_warning", sorts = { "exact", "score", "sort_text" } },
+        snippets = { preset = "luasnip" },
+        signature = { enabled = true },
+        sources = {
+          providers = {
+            lsp = vim.tbl_extend("force", { fallbacks = {} }, require("config.rust-completion")),
+            path = { fallbacks = {} },
+            buffer = { min_keyword_length = 3 },
+          },
         },
-        mapping = cmp.mapping.preset.insert({
-          ["<C-k>"] = cmp.mapping.select_prev_item(),
-          ["<C-j>"] = cmp.mapping.select_next_item(),
-          ["<C-Space>"] = cmp.mapping.complete(),
-          ["<C-e>"] = cmp.mapping.abort(),
-          ["<CR>"] = cmp.mapping.confirm({ select = true }),
-          ["<Tab>"] = cmp.mapping(function(fb)
-            if cmp.visible() then
-              cmp.select_next_item()
-            elseif luasnip.expand_or_jumpable() then
-              luasnip.expand_or_jump()
-            else
-              fb()
-            end
-          end, { "i", "s" }),
-          ["<S-Tab>"] = cmp.mapping(function(fb)
-            if cmp.visible() then
-              cmp.select_prev_item()
-            elseif luasnip.jumpable(-1) then
-              luasnip.jump(-1)
-            else
-              fb()
-            end
-          end, { "i", "s" }),
-        }),
-        sources = cmp.config.sources(sources),
+        completion = {
+          keyword = { range = "full" },
+          documentation = { auto_show = true },
+          ghost_text = { enabled = true },
+          list = { selection = { auto_insert = true } },
+          menu = {
+            draw = {
+              treesitter = { "lsp" },
+              columns = {
+                { "item_idx" },
+                { "kind_icon" },
+                { "label", "label_description", gap = 1 },
+                { "source_name" },
+              },
+              components = {
+                item_idx = {
+                  text = function(ctx)
+                    return ctx.idx <= 10 and tostring(ctx.idx % 10) or " "
+                  end,
+                  highlight = "Comment",
+                },
+              },
+            },
+          },
+        },
       })
-      cmp.setup.cmdline(":", {
-        mapping = cmp.mapping.preset.cmdline(),
-        sources = cmp.config.sources({ { name = "path" } }, { { name = "cmdline" } }),
-      })
-      cmp.setup.cmdline("/", { mapping = cmp.mapping.preset.cmdline(), sources = { { name = "buffer" } } })
     end,
   },
 }, {

@@ -31,7 +31,7 @@ require("lazy").setup({
   { "tpope/vim-abolish" },
   { "tpope/vim-surround" },
   { "tpope/vim-sleuth" },
-  { "pocco81/auto-save.nvim" },
+  { "okuuva/auto-save.nvim", opts = {} },
   { "vim-scripts/Tabmerge" },
   { "numToStr/Comment.nvim" },
 

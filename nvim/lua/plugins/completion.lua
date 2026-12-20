@@ -5,9 +5,7 @@ return {
     -- Stay on tagged 1.x releases for prebuilt Rust fuzzy binaries and to avoid v2 breaking changes on main.
     version = "1.*",
     lazy = false,
-    dependencies = { "L3MON4D3/LuaSnip" },
     config = function()
-      require("luasnip.loaders.from_vscode").lazy_load()
       local keymap = {
         preset = "default",
         ["<C-j>"] = { "select_next", "fallback" },
@@ -32,7 +30,6 @@ return {
         keymap = keymap,
         cmdline = { keymap = cmdline_keymap, completion = { menu = { auto_show = true } } },
         fuzzy = { implementation = "prefer_rust_with_warning", sorts = { "exact", "score", "sort_text" } },
-        snippets = { preset = "luasnip" },
         signature = { enabled = true },
         sources = {
           providers = {

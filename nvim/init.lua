@@ -48,8 +48,6 @@ vim.opt.breakindentopt = "shift:2"
 vim.opt.scrolloff = 8
 vim.opt.sidescrolloff = 8
 vim.opt.mouse = "a"
-vim.opt.completeopt = { "menuone", "noselect", "noinsert" }
-vim.opt.shortmess:append("c")
 
 -- Backup and swap files
 vim.opt.backup = false

@@ -118,7 +118,7 @@ return {
         rust = { "rustfmt" },
         c = { "clang_format" },
         cpp = { "clang_format" },
-        bash = { "beautysh" },
+        bash = { "shfmt" },
         markdown = { "mdformat" },
         json = { "prettier" },
         yaml = { "prettier" },

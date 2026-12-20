@@ -7,7 +7,6 @@ return {
   { "tpope/vim-sleuth" },
   { "okuuva/auto-save.nvim", opts = {} },
   { "vim-scripts/Tabmerge" },
-  { "numToStr/Comment.nvim" },
 
   -- Direnv integration
   {

@@ -20,10 +20,10 @@ return {
   -- File Explorer
   {
     "nvim-tree/nvim-tree.lua",
-    cmd = { "NvimTreeToggle", "NvimTreeFindFileToggle" },
+    cmd = { "NvimTreeToggle", "NvimTreeFindFile", "NvimTreeFindFileToggle" },
     keys = {
-      { "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle File Explorer" } },
-      { "<leader>o", "<cmd>NvimTreeFindFile<CR>", { desc = "Find file" } },
+      { "<leader>e", "<cmd>NvimTreeToggle<CR>", desc = "Toggle File Explorer" },
+      { "<leader>o", "<cmd>NvimTreeFindFile<CR>", desc = "Find file" },
     },
     opts = { view = { width = 40 } },
   },

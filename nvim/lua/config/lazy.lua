@@ -129,7 +129,7 @@ require("lazy").setup({
       })
     end,
   },
-  { "akinsho/git-conflict.nvim", version = "*", config = true },
+  { "akinsho/git-conflict.nvim", config = true },
 
   -- File Explorer
   {
@@ -584,7 +584,8 @@ require("lazy").setup({
   -- Autocompletion: Blink
   {
     "saghen/blink.cmp",
-    version = "*",
+    -- Stay on tagged 1.x releases for prebuilt Rust fuzzy binaries and to avoid v2 breaking changes on main.
+    version = "1.*",
     lazy = false,
     dependencies = { "L3MON4D3/LuaSnip" },
     config = function()

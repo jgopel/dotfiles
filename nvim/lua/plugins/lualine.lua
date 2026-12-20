@@ -1,3 +1,7 @@
+local function is_focused()
+  return vim.g.nvim_focused
+end
+
 return {
   "nvim-lualine/lualine.nvim",
   config = function(_, opts)
@@ -20,32 +24,12 @@ return {
   opts = {
     sections = {
       lualine_a = {
-        {
-          "mode",
-          cond = function()
-            return vim.g.nvim_focused
-          end,
-        },
+        { "mode", cond = is_focused },
       },
       lualine_b = {
-        {
-          "branch",
-          cond = function()
-            return vim.g.nvim_focused
-          end,
-        },
-        {
-          "diff",
-          cond = function()
-            return vim.g.nvim_focused
-          end,
-        },
-        {
-          "diagnostics",
-          cond = function()
-            return vim.g.nvim_focused
-          end,
-        },
+        { "branch", cond = is_focused },
+        { "diff", cond = is_focused },
+        { "diagnostics", cond = is_focused },
       },
       lualine_c = { { "filename", path = 1, file_status = true } },
       lualine_x = {
@@ -53,44 +37,17 @@ return {
           function()
             return require("direnv").statusline()
           end,
-          cond = function()
-            return vim.g.nvim_focused
-          end,
+          cond = is_focused,
         },
-        {
-          "encoding",
-          cond = function()
-            return vim.g.nvim_focused
-          end,
-        },
-        {
-          "fileformat",
-          cond = function()
-            return vim.g.nvim_focused
-          end,
-        },
-        {
-          "filetype",
-          cond = function()
-            return vim.g.nvim_focused
-          end,
-        },
+        { "encoding", cond = is_focused },
+        { "fileformat", cond = is_focused },
+        { "filetype", cond = is_focused },
       },
       lualine_y = {
-        {
-          "progress",
-          cond = function()
-            return vim.g.nvim_focused
-          end,
-        },
+        { "progress", cond = is_focused },
       },
       lualine_z = {
-        {
-          "location",
-          cond = function()
-            return vim.g.nvim_focused
-          end,
-        },
+        { "location", cond = is_focused },
       },
     },
     inactive_sections = {

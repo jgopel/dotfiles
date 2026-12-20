@@ -8,8 +8,7 @@ return {
     config = function()
       local keymap = {
         preset = "default",
-        ["<C-j>"] = { "select_next", "fallback" },
-        ["<C-k>"] = { "select_prev", "fallback" },
+        ["<C-k>"] = false,
         ["<CR>"] = { "select_and_accept", "fallback" },
         ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
         ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
@@ -28,7 +27,13 @@ return {
 
       require("blink.cmp").setup({
         keymap = keymap,
-        cmdline = { keymap = cmdline_keymap, completion = { menu = { auto_show = true } } },
+        cmdline = {
+          keymap = cmdline_keymap,
+          completion = {
+            menu = { auto_show = true },
+            list = { selection = { preselect = false } },
+          },
+        },
         fuzzy = { implementation = "prefer_rust_with_warning", sorts = { "exact", "score", "sort_text" } },
         signature = { enabled = true },
         sources = {

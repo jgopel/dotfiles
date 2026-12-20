@@ -22,6 +22,23 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 --==============================================================================
+-- Periodic plugin updates
+--==============================================================================
+local lazy_sync_interval = 7 * 24 * 60 * 60
+vim.api.nvim_create_autocmd("VimEnter", {
+  once = true,
+  callback = function()
+    if #vim.api.nvim_list_uis() == 0 then
+      return
+    end
+    local stat = (vim.uv or vim.loop).fs_stat(lazy_lockfile)
+    if stat and (os.time() - stat.mtime.sec) > lazy_sync_interval then
+      require("lazy").sync()
+    end
+  end,
+})
+
+--==============================================================================
 -- Plugins with lazy.nvim
 --==============================================================================
 require("lazy").setup({

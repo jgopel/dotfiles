@@ -122,7 +122,7 @@ return {
         markdown = { "mdformat" },
         json = { "prettier" },
         yaml = { "prettier" },
-        toml = { "prettier" },
+        toml = { "tombi" },
       },
       formatters = {
         mdformat = {

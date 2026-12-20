@@ -12,6 +12,7 @@
       shellcheck
       shfmt
       stylua
+      tombi
     ];
   };
 }

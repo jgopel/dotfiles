@@ -84,6 +84,7 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"), { re
 hl.bind("XF86KbdLightOnOff", hl.dsp.exec_cmd(ipc .. "keyboard-backlight-toggle"))
 
 hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd("@terminal@"))
+hl.bind("CTRL + ALT + F", hl.dsp.exec_cmd("@files@"))
 hl.bind("SUPER + T", hl.dsp.exec_cmd("@layouts@"))
 hl.bind("SUPER + space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd(ipc .. "session lock"))

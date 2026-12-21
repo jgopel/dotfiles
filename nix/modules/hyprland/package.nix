@@ -10,6 +10,7 @@
   gnugrep,
   hyprland,
   jq,
+  nautilus,
 }:
 
 let
@@ -41,11 +42,12 @@ let
   );
   bindings = writeText "bindings.lua" (
     lib.replaceStrings
-      [ "@noctalia@" "@layouts@" "@terminal@" ]
+      [ "@noctalia@" "@layouts@" "@terminal@" "@files@" ]
       [
         "${noctalia}/bin/noctalia"
         "${layouts}/bin/hyprland-layouts"
         "${ghostty}/bin/ghostty --gtk-single-instance=true"
+        "${nautilus}/bin/nautilus --new-window"
       ]
       (builtins.readFile (repoRoot + /hyprland/bindings.lua))
   );

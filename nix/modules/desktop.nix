@@ -30,6 +30,7 @@
         services = {
           automatic-timezoned.enable = true;
           fwupd.enable = true;
+          gvfs.enable = true;
           xserver.xkb = {
             layout = lib.mkDefault "us";
             variant = lib.mkDefault "";
@@ -40,6 +41,13 @@
       # Control NetworkManager without polkit admin prompts.
       user.extraGroups = [ "networkmanager" ];
 
-      homeManager.fonts.fontconfig.enable = true;
+      homeManager = { pkgs, ... }: {
+        fonts.fontconfig.enable = true;
+        home.packages = [ pkgs.nautilus ];
+        xdg.mimeApps = {
+          enable = true;
+          defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
+        };
+      };
     };
 }

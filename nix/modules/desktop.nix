@@ -43,10 +43,16 @@
 
       homeManager = { pkgs, ... }: {
         fonts.fontconfig.enable = true;
-        home.packages = [ pkgs.nautilus ];
+        home.packages = with pkgs; [
+          nautilus
+          papers
+        ];
         xdg.mimeApps = {
           enable = true;
-          defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
+          defaultApplications = {
+            "application/pdf" = "org.gnome.Papers.desktop";
+            "inode/directory" = "org.gnome.Nautilus.desktop";
+          };
         };
       };
     };

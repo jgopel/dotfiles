@@ -1,3 +1,6 @@
+# Apps rewrite these files themselves, so no hook should touch them.
+exclude: ^nix/hosts/[^/]+/(noctalia|omniwm)/settings\.toml$
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -23,9 +26,7 @@ repos:
         exclude: |
           (?x)^(
             rust/Cargo.lock|
-            uv.lock|
-            nix/hosts/[^/]+/noctalia/settings.toml|
-            nix/hosts/[^/]+/omniwm/settings.toml
+            uv.lock
           )$
   - repo: https://github.com/executablebooks/mdformat
     rev: 1.0.0

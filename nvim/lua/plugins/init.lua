@@ -3,6 +3,7 @@ return {
   { "sainnhe/sonokai" },
 
   { "tpope/vim-abolish" },
+  { "tpope/vim-repeat" },
   { "tpope/vim-surround" },
   { "tpope/vim-sleuth" },
   { "okuuva/auto-save.nvim", opts = {} },

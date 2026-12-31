@@ -9,6 +9,7 @@
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
 
     home-manager = {
       url = "github:nix-community/home-manager";

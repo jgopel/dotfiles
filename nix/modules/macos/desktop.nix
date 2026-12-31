@@ -1,6 +1,15 @@
+{ inputs, ... }:
+
 {
   den.aspects.macos.desktop = {
-    provides.to-hosts.darwin = {
+    provides.to-hosts.darwin = { config, ... }: {
+      imports = [ inputs.nix-homebrew.darwinModules.nix-homebrew ];
+
+      nix-homebrew = {
+        enable = true;
+        user = config.system.primaryUser;
+      };
+
       homebrew = {
         enable = true;
         # Do not remove apps installed outside this configuration or upgrade

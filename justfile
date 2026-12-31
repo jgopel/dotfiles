@@ -17,3 +17,6 @@ nix-darwin:
 
 home-manager:
     home-manager switch --flake .
+
+update-macos:
+    sudo softwareupdate --install --all --restart --agree-to-license

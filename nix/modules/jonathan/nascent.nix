@@ -31,7 +31,6 @@
         {
           home.packages = [
             telegram
-            (config.lib.nixGL.wrap pkgs.teams-for-linux)
             (config.lib.nixGL.wrap pkgs.zoom-us)
           ];
           home.file.".local/share/dbus-1/services/org.telegram.desktop.service".text = ''

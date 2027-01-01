@@ -103,7 +103,7 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
     if [[ $REPLY =~ ^[Yy]$ ]]; then
         # Install Tailscale and configure it to accept subnet routes for NFS access.
         echo "Installing Tailscale..."
-        if ! dpkg-query -W -f='${Status}' tailscale 2>/dev/null | grep -q "install ok installed"; then
+        if [[ "$(dpkg-query -W -f='${Status}' tailscale 2>/dev/null || true)" != "install ok installed" ]]; then
             curl -fsSL https://tailscale.com/install.sh | sh
         fi
 

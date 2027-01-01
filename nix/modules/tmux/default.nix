@@ -1,13 +1,5 @@
-{ lib, repoRoot, ... }:
+{ repoRoot, ... }:
 
-let
-  renderConfig =
-    pkgs: cpuPercentage:
-    lib.replaceStrings
-      [ "@sensible@" "@cpu@" "@cpu-percentage@" ]
-      [ "${pkgs.tmuxPlugins.sensible.rtp}" "${pkgs.tmuxPlugins.cpu.rtp}" cpuPercentage ]
-      (builtins.readFile (repoRoot + /tmux/tmux.conf));
-in
 {
   den.aspects.tmux = {
     homeManager = { pkgs, ... }: {
@@ -20,6 +12,14 @@ in
           patches = (old.patches or [ ]) ++ [ ./select-layout-spread-tiled-children.patch ];
         }))
       ];
+
+      xdg.configFile = {
+        "tmux/tmux.conf".source = repoRoot + /tmux/tmux.conf;
+        "tmux/plugins/sensible.tmux".source = pkgs.tmuxPlugins.sensible.rtp;
+        "tmux/scripts/ram-percentage".source = pkgs.writeShellScript "tmux-ram-percentage" ''
+          exec "${pkgs.tmuxPlugins.cpu}/share/tmux-plugins/cpu/scripts/ram_percentage.sh"
+        '';
+      };
     };
 
     hmLinux =
@@ -41,13 +41,14 @@ in
       in
       {
         home.sessionVariables.TMUX_TMPDIR = "\${XDG_RUNTIME_DIR:-\"/run/user/$(id -u)\"}";
-        xdg.configFile."tmux/tmux.conf".text = renderConfig pkgs "${cpuPercentage}/bin/tmux-cpu-percentage";
+        xdg.configFile."tmux/scripts/cpu-percentage".source = "${cpuPercentage}/bin/tmux-cpu-percentage";
       };
 
     hmDarwin = { pkgs, ... }: {
       home.sessionVariables.TMUX_TMPDIR = "$(/usr/bin/getconf DARWIN_USER_TEMP_DIR)";
-      xdg.configFile."tmux/tmux.conf".text =
-        renderConfig pkgs "${pkgs.tmuxPlugins.cpu.rtp}/scripts/cpu_percentage.sh";
+      xdg.configFile."tmux/scripts/cpu-percentage".source = pkgs.writeShellScript "tmux-cpu-percentage" ''
+        exec "${pkgs.tmuxPlugins.cpu}/share/tmux-plugins/cpu/scripts/cpu_percentage.sh"
+      '';
     };
   };
 }
